@@ -1,0 +1,4 @@
+Defaults:mcp-ops !requiretty
+mcp-ops ALL=(root) NOPASSWD: /usr/local/sbin/mcp-ops-toolkit-safe-ops
+# High risk: uncomment only after reviewing root_shell_bridge.sh.
+# mcp-ops ALL=(root) NOPASSWD: /usr/local/sbin/mcp-ops-toolkit-root-shell *

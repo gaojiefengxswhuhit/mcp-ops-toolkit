@@ -1,0 +1,22 @@
+[Unit]
+Description=MCP Ops Toolkit authenticated HTTP origin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcp-ops
+Group=mcp-ops
+EnvironmentFile=/etc/mcp-ops-toolkit/http.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/mcp-ops-toolkit/current/venv/bin/python /opt/mcp-ops-toolkit/current/http_server.py
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mcp-ops-toolkit /var/backups/mcp-ops-toolkit-safe-ops
+
+[Install]
+WantedBy=multi-user.target
